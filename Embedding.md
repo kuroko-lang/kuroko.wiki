@@ -19,14 +19,14 @@ The simplest example of embedding Kuroko is to initialize the VM and interpret a
 #include <kuroko.h>
 
 int main(int argc, char *argv[]) {
-    krk_initVM();
+    krk_initVM(0);
     krk_interpret("import kuroko\nprint('Kuroko',kuroko.version)\n", 1, "<stdin>","<stdin>");
     krk_freeVM();
     return 0;
 }
 ```
 
-There is a single, shared VM state. `krk_initVM()` will initialize the compiler and create built-in objects.
+There is a single, shared VM state. `krk_initVM(flags)` will initialize the compiler and create built-in objects.
 
 `krk_interpret` compiles and executes a block of code and takes the following arguments:
 
@@ -48,9 +48,9 @@ Your module's `krk_module_onload_...` function should return a `KrkValue` repres
 
 ```c
 KrkValue krk_module_onload_fileio(void) {
-	KrkInstance * module = krk_newInstance(vm.moduleClass);
+	KrkInstance * module = krk_newInstance(vm.baseClasses->moduleClass);
 	/* Store it on the stack for now so we can do stuff that may trip GC
-	 * and not lose it to garbage colletion... */
+	 * and not lose it to garbage collection... */
 	krk_push(OBJECT_VAL(module));
 
 	/* ... */
@@ -130,7 +130,7 @@ _**NOTE:** When creating and attaching objects, pay careful attention to the ord
 
 ```c
     /* Create a class 'className_' and attach it to our module. */
-    KrkClass * myNewClass = krk_newClass(krk_copyString("MyNewClass", 10), vm.objectClass);
+    KrkClass * myNewClass = krk_newClass(krk_copyString("MyNewClass", 10), vm.baseClasses->objectClass);
     krk_attachNamedObject(&module->fields, "MyNewClass", (KrkObj*)myNewClass);
 ```
 
@@ -186,7 +186,7 @@ struct Range {
 As the additional members `min` and `max` do not need any cleanup work, the `range` class only needs to indicate its allocation size when it is defined:
 
 ```c
-ADD_BASE_CLASS(vm.baseClasses.rangeClass, "range", vm.objectClass);
+ADD_BASE_CLASS(vm.baseClasses->rangeClass, "range", vm.baseClasses->objectClass);
 vm.baseClasses.rangeClass->allocSize = sizeof(struct Range);
 ...
 ```
