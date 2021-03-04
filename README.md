@@ -6,9 +6,13 @@ _Draft new README for 1.1 release._
 
 Kuroko aims for wide compatibility with Python 3.x and supports most syntax features and a growing collection of standard library functions. The most notable difference between Kuroko and standard Python is explicit variable declaration and the use of the `let` keyword. Many Python snippets can be ported to Kuroko with only the addition of declaration statements. Some syntax features remain unimplemented, however, primarily due to limitations in Kuroko's compiler - multiple assignment targets are not valid outside of a `let` statement, tuples require parentheses, and star expansion (`*args`) is valid only in the context of a function argument list.
 
+### Async/Await
+
+As of writing, Kuroko does not support the `async`/`await` or `yield` keywords.
+
 ### Inheritance
 
-As of writing Kuroko only provides _single inheritance_. When porting from Python, mix-in classes may need to be redesigned.
+As of writing, Kuroko only provides _single inheritance_. When porting from Python, mix-in classes may need to be redesigned.
 
 ### Double-underscore Differences
 
