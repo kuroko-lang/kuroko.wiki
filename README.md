@@ -8,7 +8,7 @@ Kuroko aims for wide compatibility with Python 3.x and supports most syntax feat
 
 ### Async/Await
 
-As of writing, Kuroko does not support the `async`/`await` or `yield` keywords.
+As of writing, Kuroko does not support the `async`/`await` keywords.
 
 ### Inheritance
 
@@ -20,7 +20,7 @@ While most uses of double-underscore method and attribute names remain the same 
 
 #### Iterables
 
-Kuroko iterables do not use the `__next__()` method, but rather are called normally. This allows iteration objects to be implemented as simple functions. If you are porting code which has a different use of `__call__()` than `__next__()` it will likely be necessary to change the implementation.
+Kuroko iterables do not use the `__next__()` method, but rather are called normally. This allows iteration objects to be implemented as simple functions. If you are porting code which has a different use of `__call__()` than `__next__()` it will likely be necessary to change the implementation. Kuroko also doesn't have a `StopIteration` exception; iterators return themselves to signal they are exhausted (if you need an iterator to return itself, consider boxing it in a tuple).
 
 #### Attributes
 
