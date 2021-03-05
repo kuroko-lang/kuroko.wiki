@@ -2,6 +2,16 @@ _Draft new README for 1.1 release._
 
 **Kuroko** is a dynamic, bytecode-compiled programming language and a [dialect](#python-differences) of Python. The syntax features indentation-driven blocks, familiar keywords, and explicit variable declaration with block scoping. The runtime interpreter includes a tracing garbage collector, multithreading support without a global lock, and support for single-step debugging and bytecode disassembly. The full interpreter and compiler can be built on Unix-like platforms to a shared library of around 500K and is easy to embed and extend with a [clean C API](https://kuroko-lang.github.io/docs/embedding.html) and limited set of dependencies. Kuroko has been successfully built for a wide range of targets, including Linux, [ToaruOS](https://github.com/klange/toaruos), WebAssembly, macOS (including M1 ARM devices), and Windows (with mingw64).
 
+## The Compiler
+
+## The VM
+
+## The REPL
+
+## Building Kuroko
+
+## Extending and Embedding Kuroko
+
 ## Python Differences
 
 Kuroko aims for wide compatibility with Python 3.x and supports most syntax features and a growing collection of standard library functions. The most notable difference between Kuroko and standard Python is explicit variable declaration and the use of the `let` keyword. Many Python snippets can be ported to Kuroko with only the addition of declaration statements. Some syntax features remain unimplemented, however, primarily due to limitations in Kuroko's compiler - multiple assignment targets are not valid outside of a `let` statement, tuples require parentheses, and star expansion (`*args`) is valid only in the context of a function argument list.
