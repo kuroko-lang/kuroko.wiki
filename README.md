@@ -31,7 +31,3 @@ As of writing, Kuroko only provides _single inheritance_. When porting from Pyth
 ### Iterables
 
 Kuroko iterables do not use the `__next__()` method, but rather are called normally. This allows iteration objects to be implemented as simple functions. If you are porting code which has a different use of `__call__()` than `__next__()` it will likely be necessary to change the implementation. Kuroko also doesn't have a `StopIteration` exception; iterators return themselves to signal they are exhausted (if you need an iterator to return itself, consider boxing it in a tuple).
-
-### Indexing / Subscripting
-
-Collections in Kuroko use the names `__get__`, `__set__`, and `__delitem__` as methods taking the index/key value as a parameter (as well as the value to assign, in the case of `__set__`). Slice subscripts use the names `__getslice__`, `__setslice__` and `__delslice__` and are expected to perform wrap-around on indices where appropriate.
