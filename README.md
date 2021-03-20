@@ -1,8 +1,10 @@
 _Draft new README for 1.1 release._
 
+# <img src="https://kuroko-lang.github.io/logo.png" height="24"> Kuroko
+
 **Kuroko** is a dynamic, bytecode-compiled programming language and a [dialect](#python-differences) of Python. The syntax features indentation-driven blocks, familiar keywords, and explicit variable declaration with block scoping. The runtime interpreter includes a tracing garbage collector, multithreading support without a global lock, and support for single-step debugging and bytecode disassembly. The full interpreter and compiler can be built on Unix-like platforms to a shared library of around 500K and is easy to embed and extend with a [clean C API](https://kuroko-lang.github.io/docs/embedding.html) and limited set of dependencies. Kuroko has been successfully built for a wide range of targets, including Linux, [ToaruOS](https://github.com/klange/toaruos), WebAssembly, macOS (including M1 ARM devices), and Windows (with mingw64).
 
-## Building Kuroko
+## Build Kuroko
 
 On most platforms, `make` is sufficient to build in the standard configuration which will produce a dynamically-linked REPL binary and a shared library containing the compiler and bytecode interpreter.
 
@@ -28,9 +30,15 @@ WASM builds can be built from [kuroko-lang/kuroko-wasm-repl](https://github.com/
 
 Kuroko can be built with the Asyncify option and as a worker.
 
-## Extending and Embedding Kuroko
+## Extend and Embed Kuroko
 
 Kuroko is easy to embed in a host application or extend with C modules. Please see [the documentation on our website](https://kuroko-lang.github.io/docs/embedding.html) for further information.
+
+## Learn Kuroko
+
+If you already know Python, adapting to Kuroko is a breeze.
+
+If you wanted to get started, [try the interactive tutorial](https://kuroko-lang.github.io/?r=y&c=tutorial()).
 
 ## Supported Functionality
 
