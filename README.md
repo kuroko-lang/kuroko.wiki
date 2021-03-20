@@ -22,6 +22,12 @@ To build for Windows, it is recommended that a Unix-like host environment be use
 CC=x86_64-w64-mingw32-gcc make
 ```
 
+### WASM
+
+WASM builds can be built from [kuroko-lang/kuroko-wasm-repl](https://github.com/kuroko-lang/kuroko-wasm-repl).
+
+Kuroko can be built with the Asyncify option and as a worker.
+
 ## Extending and Embedding Kuroko
 
 Kuroko is easy to embed in a host application or extend with C modules. Please see [the documentation on our website](https://kuroko-lang.github.io/docs/embedding.html) for further information.
