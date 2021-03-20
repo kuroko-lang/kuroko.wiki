@@ -47,6 +47,8 @@ Kuroko supports a wide range of functionality and syntax expected from a Python 
 - Type hints and other uses of function annotations.
 - Unicode strings.
 - Debugger hooks and instruction stepping.
+- Multithreading.
+- C extension modules.
 
 ## Python Compatibility
 
