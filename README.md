@@ -66,10 +66,10 @@ Kuroko iterables do not use the `__next__()` method, but rather are called norma
 
 Kuroko provides only _single inheritance_. When porting from Python, mix-in classes and other uses of multiple inheritance may need to be redesigned.
 
-## Global/Nonlocal
+### Global/Nonlocal
 
 The scoping system in Kuroko makes the `global` and `nonlocal` keywords unnecessary and they are not supported.
 
-## Walrus Operator
+### Walrus Operator
 
 Kuroko has generalized assignment expressions, so skip the walrus and assign whatever you like (some additional parenthesis wrapping may be necessary to disambiguate assignments).
