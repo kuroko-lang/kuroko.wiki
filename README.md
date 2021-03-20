@@ -32,7 +32,23 @@ Kuroko can be built with the Asyncify option and as a worker.
 
 Kuroko is easy to embed in a host application or extend with C modules. Please see [the documentation on our website](https://kuroko-lang.github.io/docs/embedding.html) for further information.
 
-## Python Differences
+## Supported Functionality
+
+Kuroko supports a wide range of functionality and syntax expected from a Python implementation, and this list is by no means exhaustive:
+
+- Iteration loops with `for`
+- `list`, `dict` and `set` comprehensions with chained `for` expressions and `if` conditions.
+- Generator expressions and generator functions with `yield` and `yield from`.
+- Context managers and `with`.
+- Exceptions and `try`/`except`/`finally`.
+- Complex assignment targets.
+- Classes with inheritance, general attributes, methods (including static and class methods)
+- Decorators, both for classes and functions.
+- Type hints and other uses of function annotations.
+- Unicode strings.
+- Debugger hooks and instruction stepping.
+
+## Python Compatibility
 
 Kuroko aims for wide compatibility with Python 3.x and supports most syntax features and a growing collection of standard library functions. The most notable difference between Kuroko and standard Python is explicit variable declaration and the use of the `let` keyword. Many Python snippets can be ported to Kuroko with only the addition of declaration statements. Some syntax features remain unimplemented, however:
 
@@ -51,3 +67,7 @@ Kuroko provides only _single inheritance_. When porting from Python, mix-in clas
 ## Global/Nonlocal
 
 The scoping system in Kuroko makes the `global` and `nonlocal` keywords unnecessary and they are not supported.
+
+## Walrus Operator
+
+Kuroko has generalized assignment expressions, so skip the walrus and assign whatever you like (some additional parenthesis wrapping may be necessary to disambiguate assignments).
