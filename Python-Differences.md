@@ -14,8 +14,6 @@ Some syntax differences are necessary and intentional, some may be resolved even
 
 Kuroko was built "from scratch" and was not originally intended to be a Python implementation - it was merely designed to look similar. Over time, Kuroko's data model has "evolved" to better match Python but some differences still exist.
 
-### Magic Methods
-
 - `__getattribute__`: Kuroko has `__getattr__` as well as `__setattr__`, but the "always called" `__getattribute__` is absent.
 - `__new__`: This is supposed to be a static method found on classes, and `__init__` is supposed to be called after `__new__` produces an object of the right type, but instead `__init__` is expected to return the created class (and the compiler specially supports `__init__` to do this). There's no good reason for this beyond the fact that it will take a lot of cleanup of builtin types to fix.
 - `__del__`: Kuroko has had a tracing garbage collector from the start, and `__del__` is a tricky thing even in reference-counted CPython. Native types support a cleanup method, which must be a C function, but currently there is no way to run cleanup code for an object in managed code.
