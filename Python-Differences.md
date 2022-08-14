@@ -2,7 +2,7 @@
 
 Some syntax differences are necessary and intentional, some may be resolved eventually.
 
-- Kuroko use a `let` keyword to declare variables with block scoping and does not have a `global` or `nonlocal` keyword as these are not necessary.
+- Kuroko uses a `let` keyword to declare variables with block scoping and does not have a `global` or `nonlocal` keyword as these are not necessary.
 - Because Kuroko has block scoping rather than function scoping, some consideration must be given when using block constructs at the "module level". Top-level declarations bind _globals_, but block constructs introduce new scopes, and names bound within these scopes will not become attributes of the module.
 - Several syntax constructs have _implicit declaration_. Essentially any syntax that would naturally introduce a new name _implicitly declares_ that name in the current scope. `def` and `class` are the most obvious, and declare new names in their enclosing scope, but many other block constructs like `for ... in ...` and `with ... as ...` also act as implicit declarations while introducing _new_ scopes.
 - As a consequence of this, iterator destructuring (`for x,y,z in ...`) uses _declaration lists_, not "assignment targets". Assignment to an existing variable or to a complex target is not supported. This is considered an unfortunate compromise, and it would be desirable to support non-ambiguous cases such as dot and square bracket accesses for assignment targets in the future. The common use case of `for x in y` automatically binding `x` won out. 
